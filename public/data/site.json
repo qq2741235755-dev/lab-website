@@ -1,11 +1,11 @@
 {
-  "shortName": "AILab",
-  "name": "Intelligent Systems Laboratory",
-  "cnName": "电力系统系统实验室",
+  "shortName": "CUP Power Lab",
+  "name": "Power Systems Laboratory (CUP)",
+  "cnName": "CUP电力系统实验室",
   "institution": "China University of Petroleum-Beijing · College of Artificial Intelligence",
   "cnInstitution": "中国石油大学(北京) · 人工智能学院",
   "logo": {
-    "prefix": "电力",
+    "prefix": "CUP电力",
     "highlight": "L",
     "suffix": "ab"
   },
@@ -61,13 +61,13 @@
       ]
     }
   ],
-  "phone": "",
-  "email": "qq2741235755@gmail.com",
+  "phone": "15624900881",
+  "email": "b.liu@cup.edu.cn",
   "address": "",
-  "cnAddress": "",
-  "recruitment": "We welcome prospective students and visiting researchers. Please email us your CV and a short description of your research interests.",
-  "cnRecruitment": "欢迎对人工智能、计算机视觉与具身智能感兴趣的本科生、硕博研究生及访问学者加入！请将个人简历及研究兴趣发送至实验室邮箱。",
+  "cnAddress": "北京市昌平区府学路18号中国石油大学（北京）",
+  "recruitment": "",
+  "cnRecruitment": "欢迎对电力系统分析、新能源并网、虚拟电厂感兴趣的本科生、硕博研究生加入！请将个人简历及研究兴趣发送至实验室邮箱。",
   "github": "",
   "copyright": "© 2026 Intelligent Systems Laboratory. All rights reserved.",
-  "cnCopyright": "© 2026 智能系统实验室（AILab）版权所有"
+  "cnCopyright": "© 2026 CUP电力系统实验室（CUP Powerlab）版权所有"
 }

@@ -3,9 +3,7 @@ name = "cup-pslab"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-01-01"
 
-# Optional: only bind production to the real database. Set ADMIN_PASSWORD
-# as a production secret in the Pages dashboard, never in this file.
-# [[env.production.d1_databases]]
-# binding = "DB"
-# database_name = "ailab-data"
-# database_id = "replace-with-your-d1-uuid"
+[[d1_databases]]
+binding = "DB"
+database_name = "cup-pslab-db"
+database_id = "b943f6be-4f8c-451f-b96d-3cce9a5a12ca"

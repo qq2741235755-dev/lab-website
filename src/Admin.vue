@@ -34,6 +34,54 @@ const roles = [
   'Undergraduate',
   'Graduated Student',
 ]
+const roleGroups = {
+  faculty: {
+    label: '指导教师',
+    badge: '教师',
+    hint: '前台将显示在「指导教师 / Faculty」分组',
+    roles: ['Professor', 'Associate Professor', 'Assistant Professor'],
+  },
+  student: {
+    label: '在读学生',
+    badge: '学生',
+    hint: '前台将显示在「在读学生 / Current Students」分组',
+    roles: ['Ph.D. Student', 'Master Student', 'Undergraduate'],
+  },
+  alumni: {
+    label: '毕业校友',
+    badge: '校友',
+    hint: '前台将显示在「毕业校友 / Graduated Students」分组',
+    roles: ['Graduated Student'],
+  },
+}
+const roleNames = {
+  Professor: '教授',
+  'Associate Professor': '副教授',
+  'Assistant Professor': '助理教授',
+  'Ph.D. Student': '博士研究生',
+  'Master Student': '硕士研究生',
+  Undergraduate: '本科生',
+  'Graduated Student': '毕业生',
+}
+const optionLabels = {
+  ...roleNames,
+  Journal: '期刊论文',
+  Conference: '会议论文',
+  AWARD: '获奖',
+  PAPER: '论文',
+  EVENT: '活动',
+  NEWS: '动态',
+  Research: '科研日常',
+  Entertainment: '文娱活动',
+  Party: '聚会庆祝',
+  Scenery: '风景记录',
+  Others: '其他',
+}
+function personCategory(status = '') {
+  if (String(status).includes('Professor')) return 'faculty'
+  if (status === 'Graduated Student') return 'alumni'
+  return 'student'
+}
 const icons = {
   brain: '智能',
   bot: '机器人',
@@ -117,7 +165,8 @@ const fields = {
 }
 const password = ref(''),
   section = ref('site'),
-  query = ref('')
+  query = ref(''),
+  peopleFilter = ref('all')
 const busy = ref(false),
   error = ref(''),
   notice = ref(''),
@@ -147,6 +196,7 @@ const rows = computed(() => {
       row.subject,
       row.message,
       row.status,
+      roleNames[row.status],
       row.year,
       row.authors,
       row.category,
@@ -157,6 +207,29 @@ const rows = computed(() => {
       .includes(term),
   )
 })
+const peopleCounts = computed(() => {
+  const list = db.people || []
+  const counts = { all: list.length, faculty: 0, student: 0, alumni: 0 }
+  for (const p of list) counts[personCategory(p.status)]++
+  return counts
+})
+const groupedPeople = computed(() => {
+  const keysToShow =
+    peopleFilter.value === 'all' ? ['faculty', 'student', 'alumni'] : [peopleFilter.value]
+  return keysToShow.map((cat) => ({
+    key: cat,
+    ...roleGroups[cat],
+    items: rows.value.filter((p) => personCategory(p.status) === cat),
+  }))
+})
+const draftCategory = computed(() =>
+  draft.value && section.value === 'people' ? personCategory(draft.value.status) : 'faculty',
+)
+function setDraftCategory(cat) {
+  if (!draft.value || section.value !== 'people') return
+  const allowed = roleGroups[cat]?.roles || roles
+  if (!allowed.includes(draft.value.status)) draft.value.status = allowed[0]
+}
 function copy(obj) {
   return JSON.parse(JSON.stringify(obj))
 }
@@ -224,22 +297,29 @@ function select(key) {
   section.value = key
   cropping.value = false
   query.value = ''
+  peopleFilter.value = 'all'
   draft.value = null
   if (key === 'site') edit(db.site)
   if (key === 'messages' && !isStatic.value) work(refreshMessages)
 }
-function edit(row) {
+function edit(row, presetCategory = '') {
   clear()
   const key = section.value
   if (key !== 'site') window.scrollTo({ top: 0 })
   fresh.value = !row
   const date = new Date().toISOString().slice(0, 10)
+  const defaultRole =
+    presetCategory && roleGroups[presetCategory]
+      ? roleGroups[presetCategory].roles[0]
+      : peopleFilter.value !== 'all' && roleGroups[peopleFilter.value]
+        ? roleGroups[peopleFilter.value].roles[0]
+        : roles[0]
   const value = row
     ? copy(row)
     : {
         id: key + '-' + Date.now(),
         ...{
-          people: { status: roles[0], sortOrder: db.people.length + 1 },
+          people: { status: defaultRole, sortOrder: db.people.length + 1 },
           publications: { date, type: 'Conference', year: new Date().getFullYear() },
           news: { tag: 'NEWS', publishedTime: date },
           plog: { date, category: 'Research' },
@@ -490,7 +570,11 @@ const ModeInfo = () =>
             </h2>
             <div class="actions" v-if="!draft">
               <input type="search" aria-label="搜索" v-model="query" placeholder="搜索当前列表" />
-              <button v-if="section !== 'messages'" class="primary" @click="edit()">＋ 新增</button>
+              <template v-if="section === 'people'">
+                <button class="teacher-btn" @click="edit(null, 'faculty')">＋ 新增教师</button>
+                <button class="primary" @click="edit(null, 'student')">＋ 新增学生</button>
+              </template>
+              <button v-else-if="section !== 'messages'" class="primary" @click="edit()">＋ 新增</button>
               <button v-else-if="!isStatic" @click="work(refreshMessages)">刷新</button>
             </div>
             <div v-else class="actions">
@@ -536,10 +620,37 @@ const ModeInfo = () =>
                   @busy="uploading = $event"
                   @cropping="cropping = $event"
                 />
+                <div v-else-if="section === 'people' && name === 'status'" class="role-picker full">
+                  <div class="role-tabs">
+                    <span class="field-title">身份类别<span class="star"> *</span></span>
+                    <div class="role-segment" role="group" aria-label="身份类别">
+                      <button
+                        v-for="(meta, cat) in roleGroups"
+                        :key="cat"
+                        type="button"
+                        :class="['seg-btn', cat, { active: draftCategory === cat }]"
+                        @click="setDraftCategory(cat)"
+                      >
+                        {{ meta.label }}
+                      </button>
+                    </div>
+                    <small class="muted">{{ roleGroups[draftCategory].hint }}</small>
+                  </div>
+                  <label>
+                    具体职称 / 学历<span class="star"> *</span>
+                    <select v-model="draft.status" required>
+                      <option v-for="opt in roleGroups[draftCategory].roles" :key="opt" :value="opt">
+                        {{ roleNames[opt] || opt }}
+                      </option>
+                    </select>
+                  </label>
+                </div>
                 <label v-else :class="{ full: ['long', 'lines'].includes(type) }">
                   {{ label }}<span v-if="required" class="star"> *</span>
                   <select v-if="Array.isArray(type)" v-model="draft[name]" :required="required">
-                    <option v-for="opt in type" :key="opt">{{ opt }}</option>
+                    <option v-for="opt in type" :key="opt" :value="opt">
+                      {{ optionLabels[opt] || opt }}
+                    </option>
                   </select>
                   <textarea
                     v-else-if="['long', 'lines'].includes(type)"
@@ -608,6 +719,62 @@ const ModeInfo = () =>
               </div>
             </div>
           </form>
+          <template v-else-if="section === 'people'">
+            <div class="people-filter" role="tablist" aria-label="按教师或学生筛选">
+              <button
+                type="button"
+                :class="{ active: peopleFilter === 'all' }"
+                @click="peopleFilter = 'all'"
+              >
+                全部 <span>{{ peopleCounts.all }}</span>
+              </button>
+              <button
+                v-for="(meta, cat) in roleGroups"
+                :key="cat"
+                type="button"
+                :class="[cat, { active: peopleFilter === cat }]"
+                @click="peopleFilter = cat"
+              >
+                {{ meta.label }} <span>{{ peopleCounts[cat] }}</span>
+              </button>
+            </div>
+            <div v-for="grp in groupedPeople" :key="grp.key" class="people-group">
+              <div class="group-bar line">
+                <div class="group-title">
+                  <span :class="['role-badge', grp.key]">{{ grp.badge }}</span>
+                  <h3>{{ grp.label }}</h3>
+                  <small class="muted">共 {{ grp.items.length }} 人</small>
+                </div>
+                <button type="button" class="mini-add" @click="edit(null, grp.key)">
+                  ＋ 添加{{ grp.badge }}
+                </button>
+              </div>
+              <p v-if="!grp.items.length" class="group-empty">
+                {{ query.trim() ? '当前搜索条件下暂无匹配成员' : `暂无${grp.label}，点击右上角「＋ 添加${grp.badge}」即可新增` }}
+              </p>
+              <article v-for="row in grp.items" :key="row.id" class="entry">
+                <img
+                  v-if="row.avatar"
+                  :src="asset(row.avatar)"
+                  alt=""
+                  class="portrait"
+                />
+                <div class="summary">
+                  <div class="name-line">
+                    <strong>{{ row.cnName ? `${row.cnName} (${row.name})` : row.name }}</strong>
+                    <span :class="['role-badge', grp.key]">{{ grp.badge }}</span>
+                  </div>
+                  <p class="muted">
+                    {{ [roleNames[row.status] || row.status, row.grade].filter(Boolean).join(' · ') }}
+                  </p>
+                </div>
+                <div class="actions">
+                  <button @click="edit(row)">编辑</button>
+                  <button class="danger" @click="erase(row)">删除</button>
+                </div>
+              </article>
+            </div>
+          </template>
           <template v-else>
             <p v-if="!rows.length" class="empty">
               {{
@@ -630,10 +797,10 @@ const ModeInfo = () =>
                 <p class="muted">
                   {{
                     {
-                      people: [row.status, row.grade],
+                      people: [roleNames[row.status] || row.status, row.grade],
                       publications: [row.venue, row.year],
-                      news: [row.tag, row.publishedTime],
-                      plog: [row.category, row.date],
+                      news: [optionLabels[row.tag] || row.tag, row.publishedTime],
+                      plog: [optionLabels[row.category] || row.category, row.date],
                       messages: [row.name, row.email, row.createdAt],
                     }[section]
                       .filter(Boolean)
@@ -976,8 +1143,164 @@ summary {
 .filepick:focus-within {
   outline: 2px solid #1664f2;
 }
+.office .teacher-btn {
+  background: #f35a0b;
+  color: white;
+  border-color: transparent;
+}
+.office .teacher-btn:hover {
+  background: #d94d06;
+}
+.people-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e6ebf2;
+}
+.people-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #f6f8fb;
+  border-color: #e2eaf3;
+  color: #425774;
+  font-size: 14px;
+}
+.people-filter button span {
+  font-size: 12px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e5ecf6;
+  color: #324a67;
+}
+.people-filter button.active {
+  background: #102943;
+  border-color: #102943;
+  color: white;
+}
+.people-filter button.active span {
+  background: #ffffff2e;
+  color: white;
+}
+.people-filter button.faculty.active {
+  background: #f35a0b;
+  border-color: #f35a0b;
+}
+.people-filter button.student.active {
+  background: #1664f2;
+  border-color: #1664f2;
+}
+.people-filter button.alumni.active {
+  background: #187a5e;
+  border-color: #187a5e;
+}
+.people-group + .people-group {
+  margin-top: 28px;
+}
+.group-bar {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f7f9fc;
+  border: 1px solid #e6ebf2;
+  margin-bottom: 4px;
+}
+.group-title,
+.name-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.office .group-title h3 {
+  border: 0;
+  padding: 0;
+  font-size: 16px;
+}
+.office .mini-add {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.group-empty {
+  color: #6b7d93;
+  font-size: 14px;
+  padding: 18px 14px;
+}
+.role-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.role-badge.faculty {
+  background: #fff1e8;
+  color: #c94704;
+  border: 1px solid #ffd1b8;
+}
+.role-badge.student {
+  background: #edf3ff;
+  color: #1456b8;
+  border: 1px solid #cadcff;
+}
+.role-badge.alumni {
+  background: #eaf7f2;
+  color: #156e54;
+  border: 1px solid #bfe6d7;
+}
+.role-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f7f9fc;
+  border: 1px solid #e2eaf3;
+}
+.role-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0c1e35;
+}
+.role-segment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.office .seg-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  background: white;
+  color: #3c506b;
+  border-color: #d6dfe9;
+}
+.office .seg-btn.faculty.active {
+  background: #f35a0b;
+  border-color: #f35a0b;
+  color: white;
+}
+.office .seg-btn.student.active {
+  background: #1664f2;
+  border-color: #1664f2;
+  color: white;
+}
+.office .seg-btn.alumni.active {
+  background: #187a5e;
+  border-color: #187a5e;
+  color: white;
+}
 @media (max-width: 760px) {
-  .fields {
+  .fields,
+  .role-picker {
     grid-template-columns: 1fr;
   }
   .panel,

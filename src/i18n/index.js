@@ -7,7 +7,7 @@ function detectInitialLocale() {
     const saved = localStorage.getItem(storageKey);
     if (saved === "zh" || saved === "en") return saved;
   } catch {}
-  return "en";
+  return "zh";
 }
 
 export const locale = ref(detectInitialLocale());

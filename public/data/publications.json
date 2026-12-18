@@ -1,0 +1,139 @@
+[
+  {
+    "id": "touchflow",
+    "title": "TouchFlow: Learning Contact-Aware Grasp Policies from Demonstrations",
+    "authors": [
+      "Shuyi Han",
+      "Hana Mori",
+      "Ian Gao",
+      "Mingyu Lin"
+    ],
+    "year": 2026,
+    "date": "2026-10-12",
+    "type": "Conference",
+    "venue": "Symposium on Robot Learning",
+    "abstract": "We align fingertip pressure with camera frames, then use a contact-aware policy to refine a grasp as the object begins to slip.",
+    "figure": "/images/touchflow.svg",
+    "pdfUrl": "/papers/touchflow.pdf",
+    "externalLink": "https://scholar.google.com/scholar?q=tactile+robot+grasping",
+    "bibtex": "@inproceedings{touchflow2026,\n  title = {TouchFlow: Learning Contact-Aware Grasp Policies from Demonstrations},\n  author = {Shuyi Han and Hana Mori and Ian Gao and Mingyu Lin},\n  booktitle = {Symposium on Robot Learning},\n  year = {2026}\n}",
+    "featured": true
+  },
+  {
+    "id": "vistadepth",
+    "title": "VistaDepth: Sparse Geometry for Dense Depth in Changing Light",
+    "authors": [
+      "Jun Wei",
+      "Yixin Gu",
+      "Clara Zhou",
+      "Mingyu Lin"
+    ],
+    "year": 2026,
+    "date": "2026-06-02",
+    "type": "Journal",
+    "venue": "Journal of Visual Intelligence",
+    "abstract": "Sparse range samples guide a multi-scale image encoder. A confidence map separates uncertain boundaries from regions with reliable geometry.",
+    "figure": "/images/vistadepth.svg",
+    "pdfUrl": "/papers/vistadepth.pdf",
+    "externalLink": "https://scholar.google.com/scholar?q=sparse+depth+completion",
+    "bibtex": "@article{vistadepth2026,\n  title = {VistaDepth: Sparse Geometry for Dense Depth in Changing Light},\n  author = {Jun Wei and Yixin Gu and Clara Zhou and Mingyu Lin},\n  journal = {Journal of Visual Intelligence},\n  year = {2026}\n}",
+    "featured": true
+  },
+  {
+    "id": "relay",
+    "title": "Relay: Communication-Efficient Learning on Edge Networks",
+    "authors": [
+      "Nila Rao",
+      "Rui Chen",
+      "Adrian Xu",
+      "Mingyu Lin"
+    ],
+    "year": 2025,
+    "date": "2025-11-21",
+    "type": "Conference",
+    "venue": "Workshop on Learning Systems",
+    "abstract": "An adaptive relay selects which model updates to transmit. Local residuals preserve information when devices must skip a communication round.",
+    "figure": "/images/relay.svg",
+    "pdfUrl": "/papers/relay.pdf",
+    "externalLink": "https://scholar.google.com/scholar?q=federated+learning+communication+efficiency",
+    "bibtex": "@inproceedings{relay2025,\n  title = {Relay: Communication-Efficient Learning on Edge Networks},\n  author = {Nila Rao and Rui Chen and Adrian Xu and Mingyu Lin},\n  booktitle = {Workshop on Learning Systems},\n  year = {2025}\n}",
+    "featured": true
+  },
+  {
+    "id": "pathweave",
+    "title": "PathWeave: Predictive Navigation in Shared Indoor Spaces",
+    "authors": [
+      "Daniel Park",
+      "Alec Tang",
+      "Mingyu Lin"
+    ],
+    "year": 2025,
+    "date": "2025-08-19",
+    "type": "Journal",
+    "venue": "Robotics and Autonomous Systems Review",
+    "abstract": "A mobile robot scores candidate paths using short-term pedestrian forecasts and a learned cost for passing through narrow spaces.",
+    "figure": "/images/pathweave.svg",
+    "pdfUrl": "/papers/pathweave.pdf",
+    "externalLink": "https://scholar.google.com/scholar?q=indoor+robot+navigation+trajectory+prediction",
+    "bibtex": "@article{pathweave2025,\n  title = {PathWeave: Predictive Navigation in Shared Indoor Spaces},\n  author = {Daniel Park and Alec Tang and Mingyu Lin},\n  journal = {Robotics and Autonomous Systems Review},\n  year = {2025}\n}",
+    "featured": false
+  },
+  {
+    "id": "pointwords",
+    "title": "PointWords: Grounding Spatial Instructions in Open Scenes",
+    "authors": [
+      "Yutong Li",
+      "Sophie Ma",
+      "Clara Zhou"
+    ],
+    "year": 2025,
+    "date": "2025-03-27",
+    "type": "Conference",
+    "venue": "Workshop on Vision and Language",
+    "abstract": "A phrase-conditioned graph links landmarks to relative directions, allowing a navigation agent to ground instructions in a new room.",
+    "figure": "/images/pointwords.svg",
+    "pdfUrl": "/papers/pointwords.pdf",
+    "externalLink": "https://scholar.google.com/scholar?q=spatial+visual+grounding",
+    "bibtex": "@inproceedings{pointwords2025,\n  title = {PointWords: Grounding Spatial Instructions in Open Scenes},\n  author = {Yutong Li and Sophie Ma and Clara Zhou},\n  booktitle = {Workshop on Vision and Language},\n  year = {2025}\n}",
+    "featured": false
+  },
+  {
+    "id": "dropsense",
+    "title": "DropSense: Robust Inference with Intermittent Sensor Inputs",
+    "authors": [
+      "Nora Luo",
+      "Nila Rao",
+      "Adrian Xu"
+    ],
+    "year": 2024,
+    "date": "2024-09-06",
+    "type": "Journal",
+    "venue": "Journal of Adaptive Systems",
+    "abstract": "We train a compact predictor with structured sensor dropout and calibrate its confidence separately for each available input combination.",
+    "figure": "/images/dropsense.svg",
+    "pdfUrl": "/papers/dropsense.pdf",
+    "externalLink": "https://scholar.google.com/scholar?q=missing+modality+multimodal+learning",
+    "bibtex": "@article{dropsense2024,\n  title = {DropSense: Robust Inference with Intermittent Sensor Inputs},\n  author = {Nora Luo and Nila Rao and Adrian Xu},\n  journal = {Journal of Adaptive Systems},\n  year = {2024}\n}",
+    "featured": false
+  },
+  {
+    "id": "roomtrace",
+    "title": "RoomTrace: Consistent Neural Maps from Handheld Video",
+    "authors": [
+      "Yixin Gu",
+      "Leo Wu",
+      "Clara Zhou",
+      "Mingyu Lin"
+    ],
+    "year": 2024,
+    "date": "2024-05-17",
+    "type": "Conference",
+    "venue": "Symposium on Spatial Computing",
+    "abstract": "A set of anchor frames stabilizes incremental scene updates while preserving the fine detail of previously observed surfaces.",
+    "figure": "/images/roomtrace.svg",
+    "pdfUrl": "/papers/roomtrace.pdf",
+    "externalLink": "https://scholar.google.com/scholar?q=neural+mapping+handheld+video",
+    "bibtex": "@inproceedings{roomtrace2024,\n  title = {RoomTrace: Consistent Neural Maps from Handheld Video},\n  author = {Yixin Gu and Leo Wu and Clara Zhou and Mingyu Lin},\n  booktitle = {Symposium on Spatial Computing},\n  year = {2024}\n}",
+    "featured": false
+  }
+]

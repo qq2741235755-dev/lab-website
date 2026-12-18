@@ -1,0 +1,74 @@
+[
+  {
+    "id": "showcase",
+    "tag": "AWARD",
+    "title": "Student team wins the Graduate Research Showcase",
+    "cnTitle": "实验室学生团队斩获研究生科研创新展示评审奖",
+    "summary": "Shuyi Han and Nila Rao received the student jury prize for their interactive robotics demonstration.",
+    "cnSummary": "韩书仪与 Nila Rao 凭借交互式触觉机械手现场演示获得评审团奖。",
+    "content": "Visitors tried a sensor-equipped gripper on foam blocks and paper cups. The students presented live pressure traces alongside each attempt to explain how contact changes the robot’s next move.",
+    "cnContent": "展示现场，来宾亲手体验了搭载柔性触觉传感器的灵巧夹爪抓取海绵块与纸杯的全过程。同学们同步展示了实时压力反馈曲线，直观呈现了接触感知如何驱动机器人调整下一步控制策略。",
+    "publishedTime": "2026-11-20T12:00:00",
+    "image": "/images/news-showcase.svg"
+  },
+  {
+    "id": "touch",
+    "tag": "PAPER",
+    "title": "TouchFlow: learning to grasp from a demonstration",
+    "cnTitle": "新论文 TouchFlow：从单次示教中学习接触感知抓取策略",
+    "summary": "Our new research brief explores the role of tactile feedback in robot manipulation.",
+    "cnSummary": "最新研究成果探索了柔性触觉反馈在动态机器人抓取操作中的关键作用。",
+    "content": "The project pairs camera frames with signals from soft fingertips. In the next phase the team will study how the policy transfers to new objects and surfaces.",
+    "cnContent": "该项目将视觉相机帧与指尖柔性压力信号深度融合，在物体滑动瞬间自适应调整夹持力。下一阶段团队将进一步研究策略在未知材质与复杂几何物体上的零样本迁移能力。",
+    "publishedTime": "2026-10-12T12:00:00",
+    "image": "/images/news-touch.svg"
+  },
+  {
+    "id": "open-day",
+    "tag": "EVENT",
+    "title": "Open lab day welcomes incoming students",
+    "cnTitle": "实验室开放日圆满举办，热烈欢迎新同学参观交流",
+    "summary": "Students toured the robotics bench, mapping studio and embedded systems workspace.",
+    "cnSummary": "来访同学依次参观了机器人操作实验台、三维视觉建图区与嵌入式智能工作区。",
+    "content": "Graduate mentors led short hands-on sessions, from building a point cloud to testing a sensor on a mobile robot. New students can contact the lab to join a reading group.",
+    "cnContent": "高年级硕博同学带领大家开展了点云快速重建、移动机器人传感器调试等趣味实践环节。欢迎感兴趣的同学通过联系页面报名参与每周论文精读组会。",
+    "publishedTime": "2026-09-18T12:00:00",
+    "image": "/images/news-open-day.svg"
+  },
+  {
+    "id": "depth",
+    "tag": "PAPER",
+    "title": "VistaDepth couples sparse range data with color images",
+    "cnTitle": "VistaDepth 论文发表：融合稀疏测距与彩色图像的鲁棒深度估计",
+    "summary": "The vision group introduces a method for recovering dense depth under changing illumination.",
+    "cnSummary": "视觉小组提出一种在剧烈光照变化下依然保持高精度几何边界的稠密深度恢复方法。",
+    "content": "The method learns where a small number of range samples can improve image-based estimates. A confidence field identifies regions that need another observation.",
+    "cnContent": "该方法通过多尺度编码与置信度场预测，精准识别不确定几何边界并引导稀疏测距点补全稠密深度，在室内外剧烈光照变化场景下显著降低误差。",
+    "publishedTime": "2026-06-02T12:00:00",
+    "image": "/images/news-depth.svg"
+  },
+  {
+    "id": "seminar",
+    "tag": "EVENT",
+    "title": "Spring seminar series on embodied intelligence",
+    "cnTitle": "春季具身智能系列学术研讨会顺利开展",
+    "summary": "The spring series brings together students working on perception, planning and interaction.",
+    "cnSummary": "系列研讨会汇聚了感知、运动规划与人机交互方向的师生共同研讨前沿进展。",
+    "content": "Each session pairs a short paper presentation with a live demonstration. Topics include visual localization, sensor fusion and learning from human feedback.",
+    "cnContent": "每期研讨均采用“前沿论文精讲 + 现场实物演示”的形式，围绕视觉定位、多传感器融合及人类反馈强化学习等主题展开深入讨论。",
+    "publishedTime": "2026-04-15T12:00:00",
+    "image": "/images/news-seminar.svg"
+  },
+  {
+    "id": "mentor",
+    "tag": "AWARD",
+    "title": "Lab mentoring award celebrates peer support",
+    "cnTitle": "实验室年度“朋辈导师奖”表彰优秀传帮带团队",
+    "summary": "Our annual meeting recognized the team behind the new student mentoring program.",
+    "cnSummary": "实验室年会表彰了在新生科研入门指导与代码评审中表现突出的高年级导师团队。",
+    "content": "This year’s mentors organized code reviews, writing workshops and weekly conversations with students joining their first research project.",
+    "cnContent": "本年度朋辈导师团队定期组织代码规范评审、英文学术写作工作坊与一对一科研交流，帮助新成员迅速融入课题组研究节奏。",
+    "publishedTime": "2025-12-12T12:00:00",
+    "image": "/images/news-mentor.svg"
+  }
+]

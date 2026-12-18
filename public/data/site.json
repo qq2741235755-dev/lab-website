@@ -1,0 +1,73 @@
+{
+  "shortName": "AILab",
+  "name": "Intelligent Systems Laboratory",
+  "cnName": "电力系统系统实验室",
+  "institution": "China University of Petroleum-Beijing · College of Artificial Intelligence",
+  "cnInstitution": "中国石油大学(北京) · 人工智能学院",
+  "logo": {
+    "prefix": "电力",
+    "highlight": "L",
+    "suffix": "ab"
+  },
+  "slides": [
+    "/images/robotics.svg",
+    "/images/team.svg"
+  ],
+  "banner": "/images/team.svg",
+  "directions": [
+    {
+      "title": "Machine Learning",
+      "cnTitle": "机器学习",
+      "icon": "brain",
+      "items": [
+        "Representation Learning",
+        "Multimodal Models",
+        "Federated Learning"
+      ],
+      "cnItems": [
+        "表征学习",
+        "多模态大模型",
+        "联邦学习"
+      ]
+    },
+    {
+      "title": "Computer Vision",
+      "cnTitle": "计算机视觉",
+      "icon": "eye",
+      "items": [
+        "Scene Understanding",
+        "3D Reconstruction",
+        "Visual Reasoning"
+      ],
+      "cnItems": [
+        "场景理解",
+        "三维重建",
+        "视觉推理"
+      ]
+    },
+    {
+      "title": "Intelligent Robotics",
+      "cnTitle": "智能机器人",
+      "icon": "bot",
+      "items": [
+        "Embodied Intelligence",
+        "Motion Planning",
+        "Human–Robot Interaction"
+      ],
+      "cnItems": [
+        "具身智能",
+        "运动规划",
+        "人机协同交互"
+      ]
+    }
+  ],
+  "phone": "",
+  "email": "qq2741235755@gmail.com",
+  "address": "",
+  "cnAddress": "",
+  "recruitment": "We welcome prospective students and visiting researchers. Please email us your CV and a short description of your research interests.",
+  "cnRecruitment": "欢迎对人工智能、计算机视觉与具身智能感兴趣的本科生、硕博研究生及访问学者加入！请将个人简历及研究兴趣发送至实验室邮箱。",
+  "github": "",
+  "copyright": "© 2026 Intelligent Systems Laboratory. All rights reserved.",
+  "cnCopyright": "© 2026 智能系统实验室（AILab）版权所有"
+}

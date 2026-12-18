@@ -1,0 +1,310 @@
+[
+  {
+    "id": "shuyi-han",
+    "name": "Shuyi Han",
+    "cnName": "韩书仪",
+    "status": "Ph.D. Student",
+    "grade": "2022",
+    "avatar": "/images/avatar4.svg",
+    "email": "shuyi-han@example.org",
+    "researchArea": "Robot Manipulation, Imitation Learning",
+    "cnResearchArea": "机器人操作、模仿学习",
+    "bio": "I build policies that adapt a grasp as an object moves.",
+    "cnBio": "主要研究动态物体接触感知抓取策略与视触觉融合模仿学习方法。",
+    "githublink": "https://github.com/search?type=repositories&q=Robot+Manipulation",
+    "googleScholar": "https://scholar.google.com/scholar?q=Shuyi+Han+Robot+Manipulation",
+    "homepage": "",
+    "honors": [
+      "Graduate Research Showcase, 2026"
+    ],
+    "cnHonors": [
+      "2026 研究生科研创新展示评审奖"
+    ],
+    "projects": [
+      "Learning from Touch"
+    ],
+    "cnProjects": [
+      "面向灵巧操作的触觉交互学习系统"
+    ],
+    "sortOrder": 4
+  },
+  {
+    "id": "jun-wei",
+    "name": "Jun Wei",
+    "cnName": "魏峻",
+    "status": "Ph.D. Student",
+    "grade": "2023",
+    "avatar": "/images/avatar5.svg",
+    "email": "jun-wei@example.org",
+    "researchArea": "Scene Understanding, Depth Estimation",
+    "cnResearchArea": "场景理解、深度估计",
+    "bio": "My research combines visual geometry with sparse depth measurements.",
+    "cnBio": "研究方向结合多视角视觉几何与稀疏深度传感，探索复杂光照下的稠密深度重建。",
+    "githublink": "https://github.com/search?type=repositories&q=Scene+Understanding",
+    "googleScholar": "https://scholar.google.com/scholar?q=Jun+Wei+Scene+Understanding",
+    "homepage": "",
+    "honors": [],
+    "cnHonors": [],
+    "projects": [
+      "Visual Mapping in Motion"
+    ],
+    "cnProjects": [
+      "动态光照下的连续视觉三维建图"
+    ],
+    "sortOrder": 5
+  },
+  {
+    "id": "nila-rao",
+    "name": "Nila Rao",
+    "cnName": "",
+    "status": "Ph.D. Student",
+    "grade": "2023",
+    "avatar": "/images/avatar6.svg",
+    "email": "nila-rao@example.org",
+    "researchArea": "Distributed Learning, Privacy",
+    "cnResearchArea": "分布式学习、隐私计算",
+    "bio": "I study how sensing devices can train a common model without sharing raw observations.",
+    "cnBio": "关注分布式传感节点在保护原始数据隐私前提下的高效协同模型训练。",
+    "githublink": "https://github.com/search?type=repositories&q=Distributed+Learning",
+    "googleScholar": "https://scholar.google.com/scholar?q=Nila+Rao+Distributed+Learning",
+    "homepage": "",
+    "honors": [
+      "Graduate Research Showcase, 2026"
+    ],
+    "cnHonors": [
+      "2026 研究生科研创新展示评审奖"
+    ],
+    "projects": [
+      "Efficient Intelligence"
+    ],
+    "cnProjects": [
+      "高效鲁棒边缘协同智能框架"
+    ],
+    "sortOrder": 6
+  },
+  {
+    "id": "daniel-park",
+    "name": "Daniel Park",
+    "cnName": "",
+    "status": "Ph.D. Student",
+    "grade": "2024",
+    "avatar": "/images/avatar7.svg",
+    "email": "daniel-park@example.org",
+    "researchArea": "Mobile Robotics, Motion Planning",
+    "cnResearchArea": "移动机器人、运动规划",
+    "bio": "I work on safe routes through crowded indoor spaces.",
+    "cnBio": "专注于人机共融拥挤室内场景下的预测式安全路径规划与避障控制。",
+    "githublink": "https://github.com/search?type=repositories&q=Mobile+Robotics",
+    "googleScholar": "https://scholar.google.com/scholar?q=Daniel+Park+Mobile+Robotics",
+    "homepage": "",
+    "honors": [],
+    "cnHonors": [],
+    "projects": [
+      "Campus Rover"
+    ],
+    "cnProjects": [
+      "校园自主移动服务机器人平台"
+    ],
+    "sortOrder": 7
+  },
+  {
+    "id": "yutong-li",
+    "name": "Yutong Li",
+    "cnName": "李雨桐",
+    "status": "Master Student",
+    "grade": "2024",
+    "avatar": "/images/avatar8.svg",
+    "email": "yutong-li@example.org",
+    "researchArea": "Vision and Language, Grounding",
+    "cnResearchArea": "视觉语言理解、跨模态定位",
+    "bio": "I connect spoken instructions with regions of a visual scene.",
+    "cnBio": "研究自然语言指令与三维视觉场景区域的精准语义对齐与定位。",
+    "githublink": "https://github.com/search?type=repositories&q=Vision+and+Language",
+    "googleScholar": "https://scholar.google.com/scholar?q=Yutong+Li+Vision+and+Language",
+    "homepage": "",
+    "honors": [],
+    "cnHonors": [],
+    "projects": [
+      "Spatial Language"
+    ],
+    "cnProjects": [
+      "面向空间指代的多模态语言接地"
+    ],
+    "sortOrder": 8
+  },
+  {
+    "id": "rui-chen",
+    "name": "Rui Chen",
+    "cnName": "陈睿",
+    "status": "Master Student",
+    "grade": "2025",
+    "avatar": "/images/avatar9.svg",
+    "email": "rui-chen@example.org",
+    "researchArea": "Embedded Vision, Model Compression",
+    "cnResearchArea": "嵌入式视觉、模型压缩",
+    "bio": "I build adaptive vision systems for low-power boards.",
+    "cnBio": "专注于低功耗嵌入式开发板上的自适应视觉感知与神经网络量化压缩。",
+    "githublink": "https://github.com/search?type=repositories&q=Embedded+Vision",
+    "googleScholar": "https://scholar.google.com/scholar?q=Rui+Chen+Embedded+Vision",
+    "homepage": "",
+    "honors": [],
+    "cnHonors": [],
+    "projects": [
+      "Efficient Intelligence"
+    ],
+    "cnProjects": [
+      "高效鲁棒边缘协同智能框架"
+    ],
+    "sortOrder": 9
+  },
+  {
+    "id": "hana-mori",
+    "name": "Hana Mori",
+    "cnName": "",
+    "status": "Master Student",
+    "grade": "2025",
+    "avatar": "/images/avatar10.svg",
+    "email": "hana-mori@example.org",
+    "researchArea": "Tactile Sensing, Human–Robot Interaction",
+    "cnResearchArea": "触觉传感、人机交互",
+    "bio": "I prototype soft sensors for delicate manipulation.",
+    "cnBio": "研发面向精细抓取任务的柔性触觉传感器原型及实时信号解耦方法。",
+    "githublink": "https://github.com/search?type=repositories&q=Tactile+Sensing",
+    "googleScholar": "https://scholar.google.com/scholar?q=Hana+Mori+Tactile+Sensing",
+    "homepage": "",
+    "honors": [],
+    "cnHonors": [],
+    "projects": [
+      "Learning from Touch"
+    ],
+    "cnProjects": [
+      "面向灵巧操作的触觉交互学习系统"
+    ],
+    "sortOrder": 10
+  },
+  {
+    "id": "leo-wu",
+    "name": "Leo Wu",
+    "cnName": "吴乐",
+    "status": "Master Student",
+    "grade": "2026",
+    "avatar": "/images/avatar11.svg",
+    "email": "leo-wu@example.org",
+    "researchArea": "Neural Rendering, Scene Geometry",
+    "cnResearchArea": "神经渲染、场景几何",
+    "bio": "I develop interactive reconstructions of changing rooms.",
+    "cnBio": "致力于动态室内空间的实时神经渲染与增量式几何更新技术。",
+    "githublink": "https://github.com/search?type=repositories&q=Neural+Rendering",
+    "googleScholar": "https://scholar.google.com/scholar?q=Leo+Wu+Neural+Rendering",
+    "homepage": "",
+    "honors": [],
+    "cnHonors": [],
+    "projects": [
+      "Visual Mapping in Motion"
+    ],
+    "cnProjects": [
+      "动态光照下的连续视觉三维建图"
+    ],
+    "sortOrder": 11
+  },
+  {
+    "id": "yixin-gu",
+    "name": "Yixin Gu",
+    "cnName": "顾怡心",
+    "status": "Graduated Student",
+    "grade": "2026",
+    "avatar": "/images/avatar12.svg",
+    "email": "yixin-gu@example.org",
+    "researchArea": "Multi-view Geometry",
+    "cnResearchArea": "多视角几何",
+    "bio": "My graduate work focused on mapping scenes from handheld cameras.",
+    "cnBio": "硕士期间主要研究基于手持单目相机的稠密一致三维场景建图方法。",
+    "githublink": "https://github.com/search?type=repositories&q=Multi-view+Geometry",
+    "googleScholar": "https://scholar.google.com/scholar?q=Yixin+Gu+Multi-view+Geometry",
+    "homepage": "",
+    "honors": [],
+    "cnHonors": [],
+    "projects": [
+      "Visual Mapping in Motion"
+    ],
+    "cnProjects": [
+      "动态光照下的连续视觉三维建图"
+    ],
+    "sortOrder": 12
+  },
+  {
+    "id": "alec-tang",
+    "name": "Alec Tang",
+    "cnName": "唐安",
+    "status": "Graduated Student",
+    "grade": "2025",
+    "avatar": "/images/avatar13.svg",
+    "email": "alec-tang@example.org",
+    "researchArea": "Motion Planning",
+    "cnResearchArea": "运动规划",
+    "bio": "I studied navigation with incomplete maps and uncertain obstacles.",
+    "cnBio": "研究不完备先验地图与动态不确定障碍物环境中的机器人自主导航规划。",
+    "githublink": "https://github.com/search?type=repositories&q=Motion+Planning",
+    "googleScholar": "https://scholar.google.com/scholar?q=Alec+Tang+Motion+Planning",
+    "homepage": "",
+    "honors": [],
+    "cnHonors": [],
+    "projects": [
+      "Campus Rover"
+    ],
+    "cnProjects": [
+      "校园自主移动服务机器人平台"
+    ],
+    "sortOrder": 13
+  },
+  {
+    "id": "nora-luo",
+    "name": "Nora Luo",
+    "cnName": "罗宁",
+    "status": "Graduated Student",
+    "grade": "2025",
+    "avatar": "/images/avatar14.svg",
+    "email": "nora-luo@example.org",
+    "researchArea": "Reliable Machine Learning",
+    "cnResearchArea": "可信机器学习",
+    "bio": "My thesis explored prediction when sensor inputs go missing.",
+    "cnBio": "学位论文聚焦传感器输入部分缺失场景下的可靠预测与自适应容错学习。",
+    "githublink": "https://github.com/search?type=repositories&q=Reliable+Machine+Learning",
+    "googleScholar": "https://scholar.google.com/scholar?q=Nora+Luo+Reliable+Machine+Learning",
+    "homepage": "",
+    "honors": [],
+    "cnHonors": [],
+    "projects": [
+      "Efficient Intelligence"
+    ],
+    "cnProjects": [
+      "高效鲁棒边缘协同智能框架"
+    ],
+    "sortOrder": 14
+  },
+  {
+    "id": "ian-gao",
+    "name": "Ian Gao",
+    "cnName": "高逸",
+    "status": "Graduated Student",
+    "grade": "2024",
+    "avatar": "/images/avatar15.svg",
+    "email": "ian-gao@example.org",
+    "researchArea": "Robot Perception",
+    "cnResearchArea": "机器人感知",
+    "bio": "I studied joint visual and tactile representations for robot hands.",
+    "cnBio": "研究面向灵巧机械手的视觉与触觉联合特征表征及抓取状态估计。",
+    "githublink": "https://github.com/search?type=repositories&q=Robot+Perception",
+    "googleScholar": "https://scholar.google.com/scholar?q=Ian+Gao+Robot+Perception",
+    "homepage": "",
+    "honors": [],
+    "cnHonors": [],
+    "projects": [
+      "Learning from Touch"
+    ],
+    "cnProjects": [
+      "面向灵巧操作的触觉交互学习系统"
+    ],
+    "sortOrder": 15
+  }
+]

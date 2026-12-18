@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ridge",
+    "title": "Above the valley",
+    "cnTitle": "山脊秋游合影",
+    "category": "Scenery",
+    "date": "2026-11-08",
+    "caption": "A clear morning on the ridge after our autumn hike.",
+    "cnCaption": "秋季团建徒步登顶后的晴朗清晨，俯瞰山谷云海。",
+    "image": "/images/plog-ridge.svg"
+  },
+  {
+    "id": "robot",
+    "title": "A first successful grasp",
+    "cnTitle": "灵巧夹爪首次成功抓取",
+    "category": "Research",
+    "date": "2026-10-14",
+    "caption": "The new gripper finally lifted the block without crushing it.",
+    "cnCaption": "新一代触觉机械夹爪调试成功，稳稳抓起柔性测试块。",
+    "image": "/images/plog-robot.svg"
+  },
+  {
+    "id": "birthday",
+    "title": "One cake, six birthdays",
+    "cnTitle": "开学季集体生日会",
+    "category": "Party",
+    "date": "2026-09-25",
+    "caption": "Celebrating summer birthdays together at the start of term.",
+    "cnCaption": "新学期伊始，为暑假过生日的六位小伙伴一起切蛋糕庆生。",
+    "image": "/images/plog-birthday.svg"
+  },
+  {
+    "id": "sail",
+    "title": "Last light on the lake",
+    "cnTitle": "湖畔落日余晖",
+    "category": "Scenery",
+    "date": "2026-07-21",
+    "caption": "Sailboats crossing the lake just before sunset.",
+    "cnCaption": "夏末研讨会结束后的傍晚，夕阳映照湖面点点白帆。",
+    "image": "/images/plog-sail.svg"
+  },
+  {
+    "id": "reading",
+    "title": "Friday reading group",
+    "cnTitle": "周五论文精读组会",
+    "category": "Research",
+    "date": "2026-06-12",
+    "caption": "A lunchtime discussion about contact sensing and imitation learning.",
+    "cnCaption": "围绕接触感知与模仿学习前沿论文展开的热烈讨论。",
+    "image": "/images/plog-reading.svg"
+  },
+  {
+    "id": "journey",
+    "title": "The coast by train",
+    "cnTitle": "学术会议返程列车",
+    "category": "Others",
+    "date": "2026-05-07",
+    "caption": "A stop by the railway bridge on our way back from the workshop.",
+    "cnCaption": "参加完学术研讨会返程途中在海滨铁路桥边留影。",
+    "image": "/images/plog-journey.svg"
+  },
+  {
+    "id": "film",
+    "title": "Movie night",
+    "cnTitle": "实验室周五电影之夜",
+    "category": "Entertainment",
+    "date": "2026-03-20",
+    "caption": "A documentary screening in the seminar room, with plenty of popcorn.",
+    "cnCaption": "忙碌一周后的放松时刻，会议室放映纪录片配满桌爆米花。",
+    "image": "/images/plog-film.svg"
+  },
+  {
+    "id": "leaves",
+    "title": "The long way home",
+    "cnTitle": "河畔金秋枫叶路",
+    "category": "Scenery",
+    "date": "2025-11-18",
+    "caption": "The maples along the river trail turned gold overnight.",
+    "cnCaption": "一夜秋风后，河畔步道的枫叶全部染成了温暖的金黄色。",
+    "image": "/images/plog-leaves.svg"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "name": "ailab-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "server": "node server/index.js",
+    "dev:all": "concurrently -k \"npm:server\" \"npm:dev\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server/index.js",
+    "test": "node --test server/api.test.js"
+  },
+  "dependencies": {
+    "vue": "^3.5.17",
+    "vue-router": "^4.5.1",
+    "express": "^5.1.0",
+    "@fontsource-variable/source-sans-3": "^5.2.0",
+    "lucide-vue-next": "0.468.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "concurrently": "^9.2.0",
+    "playwright-core": "^1.55.0",
+    "prettier": "^3.6.0"
+  }
+}

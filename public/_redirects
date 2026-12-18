@@ -1,0 +1,8 @@
+# Rewrite SPA routes only: keep /api, /data, /assets and media untouched.
+/people         /index.html 200
+/personal-page  /index.html 200
+/publications   /index.html 200
+/plog           /index.html 200
+/contact-us     /index.html 200
+/admin          /index.html 200
+/people/:id     /index.html 200

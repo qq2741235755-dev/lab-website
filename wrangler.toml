@@ -1,0 +1,11 @@
+# Set this to the Pages project name before deploying.
+name = "ailab-site"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-01-01"
+
+# Optional: only bind production to the real database. Set ADMIN_PASSWORD
+# as a production secret in the Pages dashboard, never in this file.
+# [[env.production.d1_databases]]
+# binding = "DB"
+# database_name = "ailab-data"
+# database_id = "replace-with-your-d1-uuid"

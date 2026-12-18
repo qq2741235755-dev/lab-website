@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.private/
+*.tmp
+.env*
+.dev.vars*
+.wrangler/
+.qa/
+*.log
+task_plan*
+progress*
+findings*

@@ -81,12 +81,16 @@ const dict = {
       name: "Name",
       title: "Title",
       grade: "Grade",
+      workplace: "Workplace",
+      notSpecified: "Not specified",
       email: "Email",
       researchArea: "Research Area",
       bio: "Bio",
       contact: "Contact",
       googleScholar: "Google Scholar",
       homepage: "Homepage",
+      achievements: "Achievements",
+      noAchievements: "No achievements listed yet.",
       publications: "Publications",
       projectsHonors: "Projects & Honors",
       notFound: "Member not found",
@@ -212,12 +216,16 @@ const dict = {
       name: "姓名",
       title: "职称 / 身份",
       grade: "年级 / 届别",
+      workplace: "工作单位",
+      notSpecified: "暂未填写",
       email: "电子邮箱",
       researchArea: "研究方向",
       bio: "个人简介",
       contact: "联系我",
       googleScholar: "谷歌学术",
       homepage: "个人主页",
+      achievements: "成果",
+      noAchievements: "暂未填写成果",
       publications: "发表论文",
       projectsHonors: "科研项目与荣誉",
       notFound: "未找到该成员",
@@ -316,10 +324,10 @@ export function pick(obj, enKey, zhKey) {
 
 export function pickList(obj, enKey, zhKey) {
   if (!obj) return [];
-  if (locale.value === "zh" && Array.isArray(obj[zhKey]) && obj[zhKey].length) {
-    return obj[zhKey];
-  }
-  return Array.isArray(obj[enKey]) ? obj[enKey] : [];
+  const en = Array.isArray(obj[enKey]) ? obj[enKey].filter(Boolean) : [];
+  const zh = Array.isArray(obj[zhKey]) ? obj[zhKey].filter(Boolean) : [];
+  if (locale.value === "zh") return zh.length ? zh : en;
+  return en.length ? en : zh;
 }
 
 export function localizeRole(status) {

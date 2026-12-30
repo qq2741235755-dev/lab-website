@@ -115,11 +115,15 @@ const fields = {
     ['status', '职称 / 身份', roles, true],
     ['grade', '年级 / 毕业年份'],
     ['sortOrder', '排序（数字越小越靠前）', 'number'],
+    ['cnWorkplace', '工作单位（中文）', 'text', false, 'alumni'],
+    ['workplace', '工作单位（英文）', 'text', false, 'alumni'],
     ['email', '电子邮箱', 'email'],
     ['researchArea', '研究方向（英文）', 'long'],
     ['cnResearchArea', '研究方向（中文）', 'long'],
     ['bio', '个人简介（英文）', 'long'],
     ['cnBio', '个人简介（中文）', 'long'],
+    ['cnAchievements', '成果（中文，每行一项）', 'lines'],
+    ['achievements', '成果（英文，每行一项）', 'lines'],
     ['githublink', 'GitHub'],
     ['googleScholar', 'Google Scholar'],
     ['homepage', '个人主页'],
@@ -197,6 +201,10 @@ const rows = computed(() => {
       row.message,
       row.status,
       roleNames[row.status],
+      row.workplace,
+      row.cnWorkplace,
+      row.achievements,
+      row.cnAchievements,
       row.year,
       row.authors,
       row.category,
@@ -431,7 +439,9 @@ function validBackup(data) {
           !text(row.name) ||
           !text(row.status) ||
           !lines(row.projects ?? []) ||
-          !lines(row.honors ?? [])
+          !lines(row.honors ?? []) ||
+          !lines(row.achievements ?? []) ||
+          !lines(row.cnAchievements ?? [])
         )
           return false
       } else if (!text(row.title)) return false
@@ -611,56 +621,58 @@ const ModeInfo = () =>
                   :readonly="!fresh"
                 />
               </label>
-              <template v-for="[name, label, type, required] in fields[section]" :key="name">
-                <AdminImage
-                  v-if="type === 'image'"
-                  v-model="draft[name]"
-                  :square="name === 'avatar'"
-                  :label="label"
-                  @busy="uploading = $event"
-                  @cropping="cropping = $event"
-                />
-                <div v-else-if="section === 'people' && name === 'status'" class="role-picker full">
-                  <div class="role-tabs">
-                    <span class="field-title">身份类别<span class="star"> *</span></span>
-                    <div class="role-segment" role="group" aria-label="身份类别">
-                      <button
-                        v-for="(meta, cat) in roleGroups"
-                        :key="cat"
-                        type="button"
-                        :class="['seg-btn', cat, { active: draftCategory === cat }]"
-                        @click="setDraftCategory(cat)"
-                      >
-                        {{ meta.label }}
-                      </button>
+              <template v-for="[name, label, type, required, onlyCategory] in fields[section]" :key="name">
+                <template v-if="!onlyCategory || draftCategory === onlyCategory">
+                  <AdminImage
+                    v-if="type === 'image'"
+                    v-model="draft[name]"
+                    :square="name === 'avatar'"
+                    :label="label"
+                    @busy="uploading = $event"
+                    @cropping="cropping = $event"
+                  />
+                  <div v-else-if="section === 'people' && name === 'status'" class="role-picker full">
+                    <div class="role-tabs">
+                      <span class="field-title">身份类别<span class="star"> *</span></span>
+                      <div class="role-segment" role="group" aria-label="身份类别">
+                        <button
+                          v-for="(meta, cat) in roleGroups"
+                          :key="cat"
+                          type="button"
+                          :class="['seg-btn', cat, { active: draftCategory === cat }]"
+                          @click="setDraftCategory(cat)"
+                        >
+                          {{ meta.label }}
+                        </button>
+                      </div>
+                      <small class="muted">{{ roleGroups[draftCategory].hint }}</small>
                     </div>
-                    <small class="muted">{{ roleGroups[draftCategory].hint }}</small>
+                    <label>
+                      具体职称 / 学历<span class="star"> *</span>
+                      <select v-model="draft.status" required>
+                        <option v-for="opt in roleGroups[draftCategory].roles" :key="opt" :value="opt">
+                          {{ roleNames[opt] || opt }}
+                        </option>
+                      </select>
+                    </label>
                   </div>
-                  <label>
-                    具体职称 / 学历<span class="star"> *</span>
-                    <select v-model="draft.status" required>
-                      <option v-for="opt in roleGroups[draftCategory].roles" :key="opt" :value="opt">
-                        {{ roleNames[opt] || opt }}
+                  <label v-else :class="{ full: ['long', 'lines'].includes(type) }">
+                    {{ label }}<span v-if="required" class="star"> *</span>
+                    <select v-if="Array.isArray(type)" v-model="draft[name]" :required="required">
+                      <option v-for="opt in type" :key="opt" :value="opt">
+                        {{ optionLabels[opt] || opt }}
                       </option>
                     </select>
+                    <textarea
+                      v-else-if="['long', 'lines'].includes(type)"
+                      v-model="draft[name]"
+                      :rows="['bibtex', 'content', 'abstract'].includes(name) ? 6 : 3"
+                      :required="required"
+                    />
+                    <input v-else-if="type === 'check'" type="checkbox" v-model="draft[name]" />
+                    <input v-else :type="type || 'text'" v-model="draft[name]" :required="required" />
                   </label>
-                </div>
-                <label v-else :class="{ full: ['long', 'lines'].includes(type) }">
-                  {{ label }}<span v-if="required" class="star"> *</span>
-                  <select v-if="Array.isArray(type)" v-model="draft[name]" :required="required">
-                    <option v-for="opt in type" :key="opt" :value="opt">
-                      {{ optionLabels[opt] || opt }}
-                    </option>
-                  </select>
-                  <textarea
-                    v-else-if="['long', 'lines'].includes(type)"
-                    v-model="draft[name]"
-                    :rows="['bibtex', 'content', 'abstract'].includes(name) ? 6 : 3"
-                    :required="required"
-                  />
-                  <input v-else-if="type === 'check'" type="checkbox" v-model="draft[name]" />
-                  <input v-else :type="type || 'text'" v-model="draft[name]" :required="required" />
-                </label>
+                </template>
               </template>
               <template v-if="section === 'site'">
                 <h3>首页轮播</h3>
@@ -765,7 +777,15 @@ const ModeInfo = () =>
                     <span :class="['role-badge', grp.key]">{{ grp.badge }}</span>
                   </div>
                   <p class="muted">
-                    {{ [roleNames[row.status] || row.status, row.grade].filter(Boolean).join(' · ') }}
+                    {{
+                      [
+                        roleNames[row.status] || row.status,
+                        row.grade,
+                        grp.key === 'alumni' ? row.cnWorkplace || row.workplace : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')
+                    }}
                   </p>
                 </div>
                 <div class="actions">

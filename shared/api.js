@@ -87,7 +87,10 @@ function validate(key, row) {
   check(validId(row.id), 400, 'Invalid ID')
   if (key === 'people') {
     check(text(row.name) && text(row.status), 400, 'Name and status required')
-    for (const field of ['projects', 'honors']) check(row[field] == null || Array.isArray(row[field]))
+    for (const field of ['projects', 'cnProjects', 'honors', 'cnHonors', 'achievements', 'cnAchievements'])
+      check(row[field] == null || Array.isArray(row[field]))
+    for (const field of ['workplace', 'cnWorkplace'])
+      check(row[field] == null || (typeof row[field] === 'string' && row[field].length <= 300))
   } else {
     check(text(row.title), 400, 'Title required')
     if (key === 'publications') {
@@ -146,7 +149,20 @@ async function read(store, key, id, params) {
   if (key === 'people')
     return json(
       rows.filter(
-        (p) => eq('status', p) && [p.name, p.cnName, p.researchArea, p.status, p.grade].some(match),
+        (p) =>
+          eq('status', p) &&
+          [
+            p.name,
+            p.cnName,
+            p.researchArea,
+            p.cnResearchArea,
+            p.status,
+            p.grade,
+            p.workplace,
+            p.cnWorkplace,
+            ...(Array.isArray(p.achievements) ? p.achievements : []),
+            ...(Array.isArray(p.cnAchievements) ? p.cnAchievements : []),
+          ].some(match),
       ),
     )
   if (key === 'publications') {

@@ -7,6 +7,7 @@ import {
   Globe,
   Award,
   FolderOpen,
+  Trophy,
 } from "lucide-vue-next";
 import { db, asset } from "./api/client.js";
 import {
@@ -46,10 +47,19 @@ const links = computed(() =>
     [t("personal.homepage"), person.value?.homepage, Globe],
   ].filter(([, url]) => /^https?:\/\//i.test(url)),
 );
+const isGraduated = computed(
+  () => person.value?.status === "Graduated Student",
+);
+const workplace = computed(() =>
+  pick(person.value, "workplace", "cnWorkplace"),
+);
 const researchArea = computed(() =>
   pick(person.value, "researchArea", "cnResearchArea"),
 );
 const bio = computed(() => pick(person.value, "bio", "cnBio"));
+const achievements = computed(() =>
+  pickList(person.value, "achievements", "cnAchievements"),
+);
 const projects = computed(() => pickList(person.value, "projects", "cnProjects"));
 const honors = computed(() => pickList(person.value, "honors", "cnHonors"));
 </script>
@@ -78,6 +88,12 @@ const honors = computed(() => pickList(person.value, "honors", "cnHonors"));
           <div v-if="person.grade">
             <dt>{{ t("personal.grade") }}</dt>
             <dd>{{ person.grade }}</dd>
+          </div>
+          <div v-if="isGraduated">
+            <dt>{{ t("personal.workplace") }}</dt>
+            <dd :class="{ muted: !workplace }">
+              {{ workplace || t("personal.notSpecified") }}
+            </dd>
           </div>
           <div v-if="person.email">
             <dt>{{ t("personal.email") }}</dt>
@@ -112,6 +128,15 @@ const honors = computed(() => pickList(person.value, "honors", "cnHonors"));
         </nav>
       </div>
     </section>
+    <section class="section-achievements">
+      <h2>{{ t("personal.achievements") }}</h2>
+      <div v-if="achievements.length" class="achievements">
+        <p v-for="(item, index) in achievements" :key="'a' + index">
+          <Trophy :size="22" /><span>{{ item }}</span>
+        </p>
+      </div>
+      <p v-else class="empty-note">{{ t("personal.noAchievements") }}</p>
+    </section>
     <section v-if="papers.length">
       <h2>{{ t("personal.publications") }}</h2>
       <PaperList :papers="papers" />
@@ -120,10 +145,10 @@ const honors = computed(() => pickList(person.value, "honors", "cnHonors"));
       <h2>{{ t("personal.projectsHonors") }}</h2>
       <div class="achievements">
         <p v-for="(item, index) in projects" :key="'p' + index">
-          <FolderOpen :size="22" />{{ item }}
+          <FolderOpen :size="22" /><span>{{ item }}</span>
         </p>
         <p v-for="(item, index) in honors" :key="'h' + index">
-          <Award :size="22" />{{ item }}
+          <Award :size="22" /><span>{{ item }}</span>
         </p>
       </div>
     </section>
@@ -201,6 +226,9 @@ dd {
   color: #41526a;
   white-space: pre-line;
 }
+dd.muted {
+  color: #8292a6;
+}
 dd a,
 .missing a {
   color: #1664f2;
@@ -251,12 +279,19 @@ h2 {
   font-size: 20px;
   display: flex;
   gap: 13px;
-  align-items: center;
+  align-items: flex-start;
+  line-height: 1.5;
   margin: 11px 0;
 }
 .achievements svg {
   color: #f35a0b;
   flex: none;
+  margin-top: 4px;
+}
+.empty-note {
+  font-size: 18px;
+  color: #7b8b9f;
+  margin: 8px 0 0;
 }
 .missing h1 {
   margin-bottom: 20px;

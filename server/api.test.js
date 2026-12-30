@@ -95,6 +95,34 @@ async function exercise(t, send, mode) {
   await call('messages/' + msg.id, 'DELETE')
   assert.deepEqual(await call('messages'), [])
   await call('people', 'POST', { id: '../foo', name: 'Bad', status: 'Professor' }, 400)
+  await call(
+    'people',
+    'POST',
+    { id: 'bad-ach', name: 'Bad Ach', status: 'Master Student', achievements: 'not-array' },
+    400,
+  )
+  await call(
+    'people',
+    'POST',
+    {
+      id: 'alumni-1',
+      name: 'Grace Chen',
+      cnName: '陈欣',
+      status: 'Graduated Student',
+      grade: '2025',
+      workplace: 'State Grid Corporation of China',
+      cnWorkplace: '国家电网有限公司',
+      achievements: ['IEEE Transactions on Power Systems, 2025'],
+      cnAchievements: ['发表 IEEE 顶刊论文 1 篇', '获国家发明专利授权 1 项'],
+    },
+    201,
+  )
+  assert.equal((await call('people?q=%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91')).length, 1)
+  assert.equal((await call('people?q=%E5%8F%91%E6%98%8E%E4%B8%93%E5%88%A9')).length, 1)
+  const savedAlumni = await call('people/alumni-1')
+  assert.equal(savedAlumni.cnWorkplace, '国家电网有限公司')
+  assert.deepEqual(savedAlumni.cnAchievements, ['发表 IEEE 顶刊论文 1 篇', '获国家发明专利授权 1 项'])
+  await call('people/alumni-1', 'DELETE')
   for (const key of ['people', 'publications', 'news', 'plog']) {
     const row = { ...fixture[key][0], id: 'new' }
     await call(key, 'POST', row, 201)

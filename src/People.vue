@@ -8,7 +8,7 @@ import {
   Search,
 } from "lucide-vue-next";
 import { db, asset } from "./api/client.js";
-import { t, localizeRole, memberShortName } from "./i18n/index.js";
+import { t, pick, localizeRole, memberShortName } from "./i18n/index.js";
 const query = ref("");
 const tiers = ["Ph.D. Student", "Master Student", "Undergraduate"];
 const groups = computed(() =>
@@ -27,8 +27,12 @@ const groups = computed(() =>
               p.name,
               p.cnName,
               p.grade,
+              p.workplace,
+              p.cnWorkplace,
               p.researchArea,
               p.cnResearchArea,
+              ...(Array.isArray(p.achievements) ? p.achievements : []),
+              ...(Array.isArray(p.cnAchievements) ? p.cnAchievements : []),
               p.status,
               localizeRole(p.status),
             ]
@@ -45,6 +49,7 @@ const groups = computed(() =>
   ),
 );
 const profile = (p) => ({ path: "/personal-page", query: { id: p.id } });
+const workplaceOf = (p) => pick(p, "workplace", "cnWorkplace");
 function jump(i) {
   document.getElementById("group" + i)?.scrollIntoView({ behavior: "smooth" });
 }
@@ -110,6 +115,9 @@ function jump(i) {
             </h3>
             <p>
               {{ localizeRole(p.status) }}<template v-if="p.grade"> · {{ p.grade }}</template>
+            </p>
+            <p v-if="p.status === 'Graduated Student' && workplaceOf(p)" class="workplace">
+              {{ workplaceOf(p) }}
             </p>
           </article>
         </div>
@@ -274,6 +282,11 @@ p {
   font-size: 18px;
   color: #465467;
   font-weight: 380;
+}
+p.workplace {
+  font-size: 14px;
+  color: #6b7c93;
+  margin-top: 3px;
 }
 .empty button {
   color: var(--blue);
